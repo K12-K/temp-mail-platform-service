@@ -7,7 +7,6 @@ const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
-    console.log("GENERATE API CALLED")
     const { visitorId, isForced } = req.body;
 
     let currentEmail = await redis.get(`visitor:${visitorId}`);
@@ -31,7 +30,7 @@ router.post("/", async (req, res) => {
 
     res.json({ email });
   } catch (err) {
-    console.error("GENERATE Redis SET failed:", err);
+    console.error("generate failed:", err);
 
     return res.status(500).json({
       success: false,
