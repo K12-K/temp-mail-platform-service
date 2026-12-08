@@ -26,6 +26,13 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "FluxMail API is running"
+  });
+});
+
 app.use("/api/generate", generateRoute);
 app.use("/api/inbox", inboxRoutes);
 app.use("/webhook", webhookRoutes);
