@@ -3,7 +3,7 @@ import { Server } from "socket.io";
 
 export const initSocket = (server) => {
   const io = new Server(server, {
-    cors: { origin: "*" }
+    cors: { origin: process.env.APP_URL }
   });
 
   io.on("connection", (socket) => {
