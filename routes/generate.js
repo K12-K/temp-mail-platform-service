@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
+    console.log("GENERATE API CALLED")
     const { visitorId, isForced } = req.body;
 
     let currentEmail = await redis.get(`visitor:${visitorId}`);
